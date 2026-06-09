@@ -1,0 +1,203 @@
+:root {
+    --bg-dark: #000000;
+    --bg-card: #050505;
+    --violet-neon: #6366f1;
+    --violet-light: #a78bfa;
+    --gold: #f59e0b;
+    --cyan: #22d3ee;
+    --green: #22c55e;
+    --white: #fafafa;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--white);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* Título con Gradiente Arcoíris */
+.rainbow-text {
+    background: linear-gradient(to right, #6366f1, #a78bfa, #22d3ee, #22c55e, #f59e0b, #ef4444);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800;
+    font-size: 3rem;
+    margin-bottom: 0;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.header-subtitle {
+    color: #71717a;
+    font-size: 1.1rem;
+}
+
+main {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 25px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Marco Animado para el Mapa */
+.map-frame {
+    position: relative;
+    padding: 8px;
+    background: linear-gradient(60deg, #6366f1, #f59e0b, #22d3ee, #a78bfa);
+    background-size: 300% 300%;
+    animation: animate-border 6s ease infinite;
+    border-radius: 15px;
+    box-shadow: 0 0 25px rgba(99, 102, 241, 0.4);
+}
+
+@keyframes animate-border {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+#map {
+    height: 600px;
+    border-radius: 10px;
+    background: #111;
+}
+
+/* Tarjetas con estilo Dorado y Violeta */
+.card {
+    background: var(--bg-card);
+    border: 1px solid var(--violet-neon);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.card-title {
+    color: var(--gold);
+    border-bottom: 1px solid #3f3f46;
+    padding-bottom: 10px;
+}
+
+.form-group {
+    margin-bottom: 20px; /* Default margin for form groups */
+}
+
+.form-group:last-of-type {
+    margin-bottom: 25px; /* Specific margin for the last form group before the button */
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+#resultados {
+    margin-top: 30px;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold);
+    box-shadow: 0 0 20px rgba(245, 158, 11, 0.2);
+}
+
+/* Botones Brillantes */
+.btn-glow {
+    background: linear-gradient(135deg, var(--violet-neon), var(--violet-light));
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    width: 100%; /* Apply width to the button */
+    box-shadow: 0 0 15px rgba(99, 102, 241, 0.5);
+    transition: all 0.3s ease;
+}
+
+.btn-glow:hover {
+    background: linear-gradient(135deg, var(--gold), #fbbf24);
+    box-shadow: 0 0 25px rgba(245, 158, 11, 0.7);
+    transform: scale(1.05);
+}
+
+/* Botón de Ejecutar Comparación (dorado eléctrico) */
+.btn-run {
+    width: 100%;
+    padding: 10px 14px;
+    background: linear-gradient(135deg, var(--gold), #B45309); /* Dorado a dorado oscuro */
+    border: none;
+    border-radius: 11px;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all .2s;
+    box-shadow: 0 4px 14px rgba(245, 158, 11, 0.38), 0 1px 3px rgba(0,0,0,.1); /* Sombra dorada */
+    letter-spacing: -.1px;
+}
+.btn-run:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(245, 158, 11, 0.48); /* Sombra dorada más intensa */
+}
+
+/* Inputs con foco Dorado */
+select, input {
+    background: #27272a;
+    color: white;
+    border: 1px solid #3f3f46;
+    padding: 10px;
+    width: 100%; /* Apply width to selects and inputs */
+    border-radius: 6px;
+    outline: none;
+}
+
+select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 10px rgba(245, 158, 11, 0.3);
+}
+
+/* Chips de Algoritmos */
+.badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    margin: 2px;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.badge-container {
+    margin-top: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* Specific badge colors */
+.badge-violet {
+    background: var(--violet-neon);
+}
+.badge-gold {
+    background: var(--gold);
+    color: black; /* Ensure text is visible on gold */
+}
+.badge-cyan {
+    background: var(--cyan);
+    color: black; /* Ensure text is visible on cyan */
+}
